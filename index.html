@@ -1,0 +1,68 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#02724E">
+<title>جامع · تواصلي معنا على واتساب</title>
+<meta property="og:title" content="جامع · تعليم فردي 1:1 لطفلك">
+<meta property="og:description" content="تواصلي معنا على واتساب، والحصة التجريبية مجانية">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+background:linear-gradient(180deg,#E6F2EF 0%,#FBF7F0 60%);font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif;color:#1f2937;text-align:center}
+.card{background:#fff;border-radius:28px;padding:36px 28px 30px;max-width:380px;width:100%;box-shadow:0 12px 40px rgba(2,114,78,.12)}
+.logo{width:170px;height:auto;margin:0 auto 18px;display:block}
+h1{font-size:22px;margin:0 0 6px;color:#02724E}
+p{margin:0;color:#4b5563;font-size:15px;line-height:1.7}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+.chip{background:#E6F2EF;color:#02724E;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700}
+.chip.o{background:#FDE3DC;color:#EE5337}
+.spin{width:34px;height:34px;border:4px solid #E6F2EF;border-top-color:#02724E;border-radius:50%;margin:20px auto 4px;animation:s 0.8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+a.btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;background:#25D366;color:#fff;padding:15px 20px;border-radius:16px;text-decoration:none;font-weight:700;font-size:17px}
+a.btn svg{width:22px;height:22px;fill:#fff}
+small{display:block;margin-top:14px;color:#9ca3af;font-size:12px}
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="logo" src="/logo.svg" alt="جامع">
+  <h1>أهلًا فيك في جامع 👋</h1>
+  <p>نحوّلك الحين لمحادثتنا على واتساب</p>
+  <div class="chips"><span class="chip">تعليم فردي 1:1</span><span class="chip o">الحصة التجريبية مجانية</span><span class="chip">الدفع مؤخر</span></div>
+  <div class="spin"></div>
+  <a class="btn" id="go" href="https://wa.me/201149169744"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.7-1.1-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>افتحي واتساب</a>
+  <small>جامع · من الروضة إلى ثالث متوسط</small>
+</div>
+<script>
+var PHONE='201149169744';
+var LOG_URL='https://script.google.com/macros/s/AKfycbzUji64qM8ezQ0qjdkH7TOcwBnLGNevj0SVqb37BGxa05E169PzHC07BhJk_x7msWNL/exec';
+// الرابط القصير ← الرمز في الشيت
+var ALIAS={ig:'IG',fb:'FB',tt:'TT',sn:'SN',yt:'YT',wa:'WA',anwar:'KG-ANWAR-01'};
+var MSG={
+ 'IG':'أهلًا، شفتكم في إنستغرام وأبغى أعرف أكثر عن جامع',
+ 'FB':'أهلًا، شفتكم في فيسبوك وأبغى أعرف أكثر عن جامع',
+ 'TT':'أهلًا، شفتكم في تيك توك وأبغى أعرف أكثر عن جامع',
+ 'SN':'أهلًا، شفتكم في سناب وأبغى أعرف أكثر عن جامع',
+ 'YT':'أهلًا، شفتكم في يوتيوب وأبغى أعرف أكثر عن جامع',
+ 'WA':'أهلًا، شفت حالتكم وأبغى أعرف أكثر عن جامع',
+ 'KG-ANWAR-01':'أهلًا، أنا من أمهات روضة أنوار الفيحاء وأبغى أعرف أكثر عن جامع'
+};
+var DEF='أهلًا، أبغى أعرف أكثر عن جامع';
+// يقبل /ig أو /ig/12 أو ?src=IG&p=12
+var seg=location.pathname.split('/').filter(Boolean);
+var q=new URLSearchParams(location.search);
+var key=(seg[0]||q.get('src')||'').toLowerCase();
+var src=ALIAS[key]||key.toUpperCase();
+var post=(seg[1]||q.get('p')||'').slice(0,30);
+var text=(MSG[src]||DEF)+(MSG[src]?' ('+src+(post?' · '+post:'')+')':'');
+var wa='https://wa.me/'+PHONE+'?text='+encodeURIComponent(text);
+document.getElementById('go').href=wa;
+var lu=LOG_URL+'?log=1&src='+encodeURIComponent(src||'غير معروف')+'&p='+encodeURIComponent(post)+'&t='+Date.now();
+try{fetch(lu,{mode:'no-cors',keepalive:true})}catch(e){new Image().src=lu}
+setTimeout(function(){location.replace(wa)},1200);
+</script>
+</body>
+</html>
